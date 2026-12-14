@@ -17,4 +17,5 @@ BOOT/xme072420-*-*.zip
 boot_package
 boot_package_*.bak
 
+BOOT
 BOOT/*
