@@ -39,12 +39,12 @@ echo "--- TFTP ---"
 mkdir -p ${TARGET}/tftp/
 cp -fvr ${SCRDIR} ${TARGET}/tftp/ || RC=1
 
-ZIPNAME="xme072420-$(date +%Y%m%d-%H%M).zip"
-EXT="zip"
 if which zip; then
-    pack_cmd="zip -r -9 -q ${TARGET}/${ZIPNAME} ${TARGET}/tftp/*"
+    ZIPNAME="xme072420-$(date +%Y%m%d-%H%M).zip"
+    pack_cmd="(cd ${TARGET}/tftp/ && zip -r -9 -q ${TARGET}/${ZIPNAME} *)"
 elif which 7z; then
-    pack_cmd="7z a -mx9 -tzip ${TARGET}/${ZIPNAME} ${TARGET}/tftp/*"
+    ZIPNAME="xme072420-$(date +%Y%m%d-%H%M).zip"
+    pack_cmd="(cd ${TARGET}/tftp/ && 7z a -mx9 -tzip ${TARGET}/${ZIPNAME} *)"
 fi
 if [ ! -z "$pack_cmd" ]; then
     echo "$pack_cmd"

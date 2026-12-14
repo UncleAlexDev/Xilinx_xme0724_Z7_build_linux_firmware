@@ -156,6 +156,8 @@ if [ $? -ne 0 ]; then
 fi
 
 #-------------------------------------------------
+rm -f built-2*-*. >/dev/null 2>&1
+touch "built-$(date +%Y%m%d-%H%M%S)."
 
 cat << EOF
 
