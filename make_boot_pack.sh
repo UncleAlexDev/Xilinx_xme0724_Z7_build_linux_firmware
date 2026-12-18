@@ -62,4 +62,4 @@ cd ..
 ls -l ${BOOT_PACKAGE_DIR}
 
 echo ""
-read -p "Press any key to continue "
+#read -p "Press any key to continue "
